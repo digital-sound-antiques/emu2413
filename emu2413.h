@@ -174,11 +174,17 @@ void OPLL_setPan(OPLL *opll, uint32_t ch, uint8_t pan);
  */
 void OPLL_setPanFine(OPLL *opll, uint32_t ch, float pan[2]);
 
+enum OPLL_CHIP_TYPE { OPLL_YM2413 = 0, OPLL_VRC7 = 1, OPLL_YM2420 = 2 };
+
 /**
  * Set chip type. If vrc7 is selected, r#14 is ignored.
+ * If YM2420 is selected, the frequency registers use the YM2420 layout:
+ *   $10-$18 : BLOCK (D7-D5) and F-Number bits 8-4 (D4-D0)
+ *   $20-$28 : SUS (D5), KEY (D4) and F-Number bits 3-0 (D3-D0)
+ * All other registers and the ROM patches are the same as YM2413.
  * This method not change the current ROM patch set.
  * To change ROM patch set, use OPLL_resetPatch.
- * @param type 0:YM2413 1:VRC7
+ * @param type 0:YM2413 1:VRC7 2:YM2420
  */
 void OPLL_setChipType(OPLL *opll, uint8_t type);
 
