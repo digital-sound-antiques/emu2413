@@ -1,3 +1,6 @@
+# v1.7.0 (2026-11-30)
+- Added `OPLL_YM2420` chip type for `OPLL_setChipType()`, which decodes the frequency registers in the YM2420 layout. (Issue[#18](https://github.com/digital-sound-antiques/emu2413/issues/18), thanks @opooly14)
+
 # 1.6.4 (2026-10-11)
 - Removed float/double arithmetic from the per-sample path (`OPLL_calc()`, `OPLL_calcStereo()` and the rate converter) for CPUs without an FPU. The rate converter phase is now exact, which also fixes small errors caused by accumulated rounding. (Issue[#15](https://github.com/digital-sound-antiques/emu2413/issues/15), thanks @irixxxx)
 - Faster rate converter: the sinc table is laid out per phase and the input buffer is a ring buffer. The phase is now rounded instead of truncated, which removes a constant 1/512-sample delay.
