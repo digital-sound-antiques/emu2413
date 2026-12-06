@@ -1,5 +1,5 @@
 /**
- * emu2413 v1.7.0
+ * emu2413 v1.7.1
  * https://github.com/digital-sound-antiques/emu2413
  * Copyright (C) 2026 Mitsutaka Okazaki
  *

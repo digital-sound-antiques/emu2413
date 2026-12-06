@@ -1,3 +1,6 @@
+# v1.7.1 (2026-12-06)
+- Fixed the envelope decaying 1-2 steps below the attack peak when SL=0 and DR is fast. (Issue[#24](https://github.com/digital-sound-antiques/emu2413/issues/24), thanks @madscient)
+
 # v1.7.0 (2026-11-30)
 - Added `OPLL_YM2420` chip type for `OPLL_setChipType()`, which decodes the frequency registers in the YM2420 layout. (Issue[#18](https://github.com/digital-sound-antiques/emu2413/issues/18), thanks @opooly14)
 
