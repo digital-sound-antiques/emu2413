@@ -830,6 +830,13 @@ static INLINE void calc_envelope(OPLL_SLOT *slot, OPLL_SLOT *buddy, uint16_t eg_
         slot->eg_out = max(0, ((int)slot->eg_out - (slot->eg_out >> s) - 1));
       }
     }
+  } else if (slot->eg_state == DECAY) {
+    // The envelope must not progress once it has reached SL.
+    if ((slot->eg_out >> 3) != slot->patch->SL) {
+      if (slot->eg_rate_h > 0 && (eg_counter & mask) == 0) {
+        slot->eg_out = min(EG_MUTE, slot->eg_out + lookup_decay_step(slot, eg_counter));
+      }
+    }
   } else {
     if (slot->eg_rate_h > 0 && (eg_counter & mask) == 0) {
       slot->eg_out = min(EG_MUTE, slot->eg_out + lookup_decay_step(slot, eg_counter));
